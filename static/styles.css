@@ -1,0 +1,309 @@
+/* global variables */
+:root {
+    --bg-color: wheat;
+    --primary-blue: blue;
+    --primary-button-color: #007bff;
+    --primary-hover-color: #8fc0f5;
+    --success-color: #0da731;
+    --success-hover-color: #9feeb0;
+    --text-color: rgb(142, 138, 138);
+    --font-size: 16px;
+
+    margin: 0;
+    border: 0;
+    box-sizing: border-box;
+}
+  
+body {
+    background-color:var(--bg-color);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+     
+}
+
+.content {
+    /*border: 1px solid rgb(243, 70, 70);*/
+    width: 90vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    border-radius: 10px;
+
+    h2, h3 {
+        width: 90vw;
+        height: 5vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: var(--primary-blue);
+    }
+
+
+    .content_table {
+        width: 80vw;
+        height: auto;
+        max-height: 90vh;
+        border-radius: .25rem;
+        padding: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        #headers {
+            /*border: 1px solid rgb(243, 70, 70);*/
+            background-color: rgb(249, 241, 241);
+            border: 1px solid var(--text-color);
+            width: 80vw;
+            padding: 0.25rem;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+
+            text-align: left;
+            text-decoration: underline;
+            color:  var(--text-color);
+            font-size: small;
+
+
+            .id {
+                width: 4%;
+                text-align: center;
+            }
+
+            .task {
+                width: 40%;
+                margin-left: 0.25rem;
+            }
+            .created {
+                width: 15%;
+                margin-left: 0.25rem;
+            }
+            .status {
+                width: 10%;
+                margin-left: 0.25rem;
+            }
+            .actions {
+                text-align: center;
+                width: 24%;
+            }
+        }
+
+        #data {
+            /*border: 1px solid rgb(243, 70, 70);*/
+            background-color: white;
+            border: 1px solid var(--text-color);
+            width: 80vw;
+
+            display: flex;
+            flex-direction: row;          
+            align-items: center;
+            text-align: left;
+
+            color: gray;
+            padding: 0.25rem;
+            font-size: small;
+
+            .id {
+                width: 4%;
+                text-align: center;
+                border-right: 1px solid var(--text-color);
+            }
+
+            .task {
+                width: 40%;
+                border-right: 1px solid var(--text-color);
+                margin-left: 0.25rem;
+            }
+            .created {
+                width: 15%;
+                border-right: 1px solid var(--text-color);
+                margin-left: 0.25rem;
+            }
+            .status {
+                width: 10%;
+                border-right: 1px solid rgb(142, 138, 138);
+                margin-left: 0.25rem;
+            }
+            .actions {
+                width: 25%;
+                margin-left: 0.25rem;
+
+                display: flex;
+                justify-content: space-evenly;
+                align-items: center;
+
+                a {
+                    background-color: var(--primary-button-color);
+                    width: 4rem;
+                    padding: 0.15rem;
+                    color: antiquewhite;
+                    text-transform: capitalize;
+                    text-decoration: none;
+                    text-align: center;
+                    border: 1px solid white;
+                    border-radius: 0.75rem;
+                    font-size: smaller;
+                    
+                    &:hover {
+                        cursor: pointer;
+                        /*transform: scale(1.0, 1.0);*/
+                        background-color: var(--primary-hover-color);
+                        border: 2px solid var(--primary-button-color);
+                        color: var(--primary-button-color);
+                    }
+                }
+            }
+        }
+    }  /*end of content_table */
+    
+    #index_form {
+        width: 80vw;
+        height: 10vh;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+          
+        #content {
+            width: 20rem;
+            padding: 0.5rem;
+            border: 1px solid var(--text-color);
+            border-radius: 8px;
+            font-weight: 100;
+        }
+        
+        #btn_add {
+            background-color: var(--success-color);
+            width: 8rem;
+            margin-left: 1.5rem;
+            border: 1px solid rgb(190, 188, 188);
+            border-radius: 12px;
+            color: antiquewhite;
+            padding: .25rem;
+            text-transform: capitalize;
+            &:hover {
+                cursor: pointer;
+                transform: scale(1.1, 1.0);
+                background-color: var(--success-hover-color);
+                border: 2px solid var(--success-color);
+                color: var(--success-color);
+            }
+        }
+    }   /** end of index_form **/
+
+}
+
+/*
+#index_form {
+    /*background-color: rgb(74, 248, 143);
+    border: 1px solid gray;*
+    width: 90vw;
+    height: 15vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+      
+    #content {
+        width: 20rem;
+        padding: 0.5rem;
+        border: 2px solid var(--text-color);
+        border-radius: 8px;
+    }
+    
+    #btn_add {
+        background-color: var(--success-color);
+        width: 8rem;
+        margin-left: 1.5rem;
+        border: 1px solid rgb(190, 188, 188);
+        border-radius: 12px;
+        color: antiquewhite;
+        padding: .25rem;
+        text-transform: capitalize;
+        &:hover {
+            cursor: pointer;
+            transform: scale(1.1, 1.0);
+            background-color: var(--success-hover-color);
+            border: 2px solid var(--success-color);
+            color: var(--success-color);
+        }
+    }
+}
+*/
+
+/* This is to style the edit.html page */
+.edit_content {
+    border: 1px solid var(--text-color);
+    width: 90vw;
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+    color: var(--primary-blue);
+
+    #edit_form {
+        background-color: rgb(249, 241, 241);
+        border: 1px solid var(--text-color);
+        border-radius: .75rem;
+        width: 40vw;
+        height: max-content;
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        color: var(--text-color);
+
+        .data_item {
+            width: 30vw; 
+             
+            display: flex;
+            flex-direction: row;
+            justify-content: left;
+            align-items: center;
+
+            input {
+                padding: 0.25rem; 
+                margin-left: 0.25rem;
+                border: 1px solid var(--text-color);
+                border-radius: 6px;
+                
+            }
+            #id {
+                width: 3rem;
+            }
+            #content {
+                width: 30vw;
+            }
+            #status{
+                width: 4rem;
+            }
+        }
+        #btn_edit {
+            background-color: var(--success-color);
+            width: 8rem;
+            margin-left: 1.5rem;
+            border: 1px solid rgb(190, 188, 188);
+            border-radius: 12px;
+            color: antiquewhite;
+            padding: .25rem;
+            text-transform: capitalize;
+            &:hover {
+                cursor: pointer;
+                transform: scale(1.1, 1.0);
+                background-color: var(--success-hover-color);
+                border: 2px solid var(--success-color);
+                color: var(--success-color);
+            }
+        }
+    }
+}

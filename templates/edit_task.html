@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+
+{% block head %}
+    <title>Task Smash</title>
+{% endblock %}
+
+
+{% block body %}
+<div class="edit_content">
+    <h2>Edit Task</h2>
+
+    {% if not task %}
+        <h3>No task to edit. We have a possible error!!!</h3>
+    {% else %} 
+    <form action="/edit/{{task.id}}" method="POST" id="edit_form">
+        <div class="data_item">
+            <label>Id:</label><input type="text" name="id" id="id" value="{{task.id}}" />
+        </div>
+        <div class="data_item">
+            <label>Task:</label><input type="text" name="content" id="content" value="{{task.content}}" />
+        </div>
+        <div class="data_item">
+            <label>Task Complete?</label><input type="text" name="status" id="status" value="{{task.status}}" />
+        </div>
+
+        <input type="submit" value="update task" id="btn_edit" />
+    </form>
+    {% endif %}        
+
+</div>
+{% endblock %}

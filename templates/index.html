@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+
+{% block head %}
+    <title>Task Smash 2.0</title>
+{% endblock %}
+
+
+{% block body %}
+<div class="content">
+    <h2>Task Smash 2.0</h2>
+    {% if tasks | length < 1 %}
+        <h3>There are no tasks available... Create one here!</h3>
+    {% else %}
+    <div class="content_table"> 
+        <table>
+            <tr id="headers">
+                <th class="id">Id</th>
+                <th class="task">Task</th>
+                <th class="created">Created</th>
+                <th class="status">Status</th>
+                <th class="actions">Actions</th>
+            </tr>
+            {% for task in tasks %}
+            <tr id="data">
+                <td class="id">{{ task.id }}</td>
+                <td class="task">{{ task.content }}</td>
+                <td class="created">{{ task.created.strftime("%d-%m-%Y") }}</td>
+                <td class="status">{{ task.status }}</td>
+                <td class="actions">
+                    <a href="/delete/{{task.id}}">delete</a>
+                    <a href="/edit/{{task.id}}">edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+      
+    </div>
+    {% endif %}
+
+    <form action="/" method="POST" id="index_form">
+        <input type="text" name="content" id="content" placeholder="Type here..."/>
+        <input type="submit" value="add task" id="btn_add" />
+    </form>
+</div>
+{% endblock %}
